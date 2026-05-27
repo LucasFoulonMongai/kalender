@@ -8,7 +8,7 @@ export 'package:timezone/timezone.dart';
 /// Both [start] and [end] are stored as [InternalDateTime] values, so all
 /// helpers on this range (dates, overlaps, week numbers, etc.) are DST-safe.
 /// Use [forLocation] to convert back to wall-clock [DateTimeRange].
-class InternalDateTimeRange extends DateTimeRange<InternalDateTime> {
+class InternalDateTimeRange extends DateTimeRange {
   /// Creates a [InternalDateTimeRange] instance.
   InternalDateTimeRange({
     required DateTime start,
@@ -21,6 +21,13 @@ class InternalDateTimeRange extends DateTimeRange<InternalDateTime> {
           start: InternalDateTime.fromDateTime(dateTimeRange.start),
           end: InternalDateTime.fromDateTime(dateTimeRange.end),
         );
+
+  // Patch for Flutter <3.32 (non-generic DateTimeRange): narrow inherited
+  // `start`/`end` to InternalDateTime so existing call sites compile unchanged.
+  @override
+  InternalDateTime get start => super.start as InternalDateTime;
+  @override
+  InternalDateTime get end => super.end as InternalDateTime;
 
   /// Converts to a wall-clock [DateTimeRange] in the given [location] (or local if `null`).
   DateTimeRange forLocation({Location? location}) {

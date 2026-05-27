@@ -37,7 +37,7 @@ class CalendarController extends ChangeNotifier with CalendarNavigationFunctions
   }
 
   /// The [DateTimeRange] that is currently visible for the current location of the calendar this controller is attached to.
-  final visibleDateTimeRange = ValueNotifier<DateTimeRange<DateTime>?>(null);
+  final visibleDateTimeRange = ValueNotifier<DateTimeRange?>(null);
 
   /// The [CalendarEvent]s that are currently visible.
   final visibleEvents = ValueNotifier<Set<CalendarEvent>>({});

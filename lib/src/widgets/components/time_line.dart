@@ -13,7 +13,7 @@ typedef TimeLineBuilder = Widget Function(
   TimeOfDayRange timeOfDayRange,
   TimelineStyle? style,
   ValueNotifier<CalendarEvent?> eventBeingDragged,
-  ValueNotifier<DateTimeRange<DateTime>?> visibleDateTimeRange,
+  ValueNotifier<DateTimeRange?> visibleDateTimeRange,
 );
 
 /// The prototype time line builder.
@@ -130,7 +130,7 @@ class TimeLine extends StatelessWidget with TimeLineUtils {
   final ValueNotifier<CalendarEvent?> eventBeingDragged;
 
   /// The visibleDataTimeRange.
-  final ValueNotifier<DateTimeRange<DateTime>?> visibleDateTimeRange;
+  final ValueNotifier<DateTimeRange?> visibleDateTimeRange;
 
   /// Creates a new [TimeLine] widget.
   const TimeLine({
@@ -150,7 +150,7 @@ class TimeLine extends StatelessWidget with TimeLineUtils {
     TimeOfDayRange timeOfDayRange,
     TimelineStyle? style,
     ValueNotifier<CalendarEvent?> eventBeingDragged,
-    ValueNotifier<DateTimeRange<DateTime>?> visibleDateTimeRange,
+    ValueNotifier<DateTimeRange?> visibleDateTimeRange,
   ) {
     return TimeLine(
       heightPerMinute: heightPerMinute,
